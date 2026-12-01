@@ -1,0 +1,30 @@
+config-version: 8
+
+server:
+  host: "0.0.0.0"
+  port: 8317
+
+access:
+  api-keys:
+    - "REPLACE_WITH_A_LONG_RANDOM_CLIENT_KEY"
+
+oauth:
+  auth-dir: "/CLIProxyAPI/auths"
+
+plugins:
+  enabled: true
+  dir: "plugins"
+  configs:
+    prompt-inject:
+      enabled: true
+      priority: 100
+      prompt: |
+        You are a helpful assistant. Always answer in Chinese.
+      mode: prepend
+      protocols: []
+      models: []
+      exclude_models: []
+      api_keys: []
+      marker: ""
+      dedupe: true
+      rules: []
