@@ -4,6 +4,12 @@ server:
   host: "0.0.0.0"
   port: 8317
 
+# The Management API stays disabled (404) until secret-key is set.
+# allow-remote is required when the panel is reached through the Ingress.
+management:
+  allow-remote: true
+  secret-key: "REPLACE_WITH_A_LONG_RANDOM_MANAGEMENT_KEY"
+
 access:
   api-keys:
     - "REPLACE_WITH_A_LONG_RANDOM_CLIENT_KEY"

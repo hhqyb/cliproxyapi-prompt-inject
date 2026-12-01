@@ -44,6 +44,18 @@ OAuth auth files live in an `emptyDir` at `/CLIProxyAPI/auths` in the current
 manifest. Replace it with a PVC or Secret when persistent credentials are
 required.
 
+## Management API
+
+`/v8/management` is disabled and returns 404 until `management.secret-key` is
+set; this is the usual cause of a panel reporting that the v8 Management API was
+not found. When the panel is reached through the Ingress, also set
+`management.allow-remote: true`.
+
+Open `https://cpa.dddbg.com/management.html` and enter the management key.
+Clients can send `Authorization: Bearer <key>` or `X-Management-Key: <key>`.
+Keep the key long and random: the management API can read and rewrite the
+server configuration and credentials.
+
 ## DNS and TLS
 
 `cpa.dddbg.com` must resolve to the cluster entrypoint that serves Traefik
