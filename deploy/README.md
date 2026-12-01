@@ -13,11 +13,13 @@ server with the plugin already present under `/CLIProxyAPI/plugins`.
 ## Build
 
 The workflow `.github/workflows/container-image.yml` builds and pushes the image
-on every push to `main` and on manual dispatch. It uses the repository
-`GITHUB_TOKEN` with `packages: write`, so no extra secret is required.
+on every push to `main` and on manual dispatch. It publishes to GHCR with the
+repository `GITHUB_TOKEN` and to Docker Hub with the `DOCKERHUB_USERNAME` and
+`DOCKERHUB_TOKEN` repository secrets.
 
-Local verification without Docker is not needed; `deploy/Dockerfile` is the
-single source of truth for the image.
+The k3s cluster pulls the Docker Hub copy through its Docker Hub mirror; the
+GHCR copy is a secondary artifact. Every build also receives a `sha-*` tag for
+reproducible rollouts.
 
 ## Configuration
 
