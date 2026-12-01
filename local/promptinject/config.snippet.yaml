@@ -1,0 +1,29 @@
+# Merge this block into config.yaml.
+# The plugin binary must exist at plugins/<GOOS>/<GOARCH>/prompt-inject.<ext>.
+plugins:
+  enabled: true
+  dir: "plugins"
+  configs:
+    prompt-inject:
+      enabled: true
+      priority: 100
+
+      # Default rule. Empty prompt disables it; rules below still work.
+      prompt: |
+        You are a helpful assistant. Always answer in Chinese.
+      mode: prepend            # prepend | append | replace
+      protocols: []            # openai | responses | claude | gemini; empty = all
+      models: []               # wildcards: claude-*, *-thinking, *haiku*
+      exclude_models: []
+      api_keys: []             # Authorization Bearer / x-api-key / x-goog-api-key
+      marker: ""               # optional dedupe marker contained in prompt
+      dedupe: true
+
+      # Ordered overrides; the first matching rule wins.
+      rules: []
+      # rules:
+      #   - models: ["claude-opus-*"]
+      #     prompt: "You are a senior engineer."
+      #     mode: append
+      #   - api_keys: ["customer-key-1"]
+      #     prompt: "You are customer 1's dedicated assistant."
