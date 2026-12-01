@@ -4,7 +4,7 @@ The container image bundles the CLIProxyAPI server and the `prompt-inject`
 dynamic plugin for both `linux/amd64` and `linux/arm64`. Kubernetes runs the
 server with the plugin already present under `/CLIProxyAPI/plugins`.
 
-- Image: `ghcr.io/hhqyb/cliproxyapi-prompt-inject:latest`
+- Image: `docker.io/yb95279527/cliproxyapi-prompt-inject:latest` (also published to `ghcr.io/hhqyb/cliproxyapi-prompt-inject`)
 - Namespace: `cliproxyapi`
 - Host: `cpa.dddbg.com`
 - TLS: cert-manager `ClusterIssuer/letsencrypt-dnspod`

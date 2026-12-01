@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: cliproxyapi
-          image: ghcr.io/hhqyb/cliproxyapi-prompt-inject:latest
+          image: docker.io/yb95279527/cliproxyapi-prompt-inject:latest
           imagePullPolicy: Always
           ports:
             - name: http
