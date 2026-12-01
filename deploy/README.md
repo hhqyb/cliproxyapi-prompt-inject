@@ -40,9 +40,11 @@ running pod. After updating the Secret, restart the deployment:
 kubectl -n cliproxyapi rollout restart deployment/cliproxyapi
 ```
 
-OAuth auth files live in an `emptyDir` at `/CLIProxyAPI/auths` in the current
-manifest. Replace it with a PVC or Secret when persistent credentials are
-required.
+Configuration and auth files live on the `cliproxyapi-data` PVC mounted at
+`/data` (`/data/config.yaml` and `/data/auths`). An init container seeds
+`config.yaml` from the `cliproxyapi-config` Secret only when the file does not
+exist yet, so Management API saves survive restarts. To reset the file from the
+Secret, delete the file (or the PVC) and restart the deployment.
 
 ## Management API
 

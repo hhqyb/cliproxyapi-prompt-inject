@@ -20,6 +20,7 @@ kubectl -n "$namespace" create secret generic cliproxyapi-config \
 
 kubectl apply -f deploy/k8s/certificate.yaml
 kubectl apply -f deploy/k8s/service.yaml
+kubectl apply -f deploy/k8s/pvc.yaml
 kubectl apply -f deploy/k8s/deployment.yaml
 kubectl apply -f deploy/k8s/ingress.yaml
 

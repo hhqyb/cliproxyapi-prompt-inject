@@ -16,10 +16,30 @@ spec:
       labels:
         app.kubernetes.io/name: cliproxyapi
     spec:
+      initContainers:
+        - name: seed-config
+          image: docker.io/yb95279527/cliproxyapi-prompt-inject:latest
+          imagePullPolicy: Always
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /data/auths
+              if [ ! -f /data/config.yaml ]; then
+                cp /seed/config.yaml /data/config.yaml
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config-seed
+              mountPath: /seed
+              readOnly: true
       containers:
         - name: cliproxyapi
           image: docker.io/yb95279527/cliproxyapi-prompt-inject:latest
           imagePullPolicy: Always
+          command: ["./CLIProxyAPI"]
+          args: ["--config", "/data/config.yaml"]
           ports:
             - name: http
               containerPort: 8317
@@ -27,12 +47,8 @@ spec:
             - name: TZ
               value: Asia/Shanghai
           volumeMounts:
-            - name: config
-              mountPath: /CLIProxyAPI/config.yaml
-              subPath: config.yaml
-              readOnly: true
-            - name: auths
-              mountPath: /CLIProxyAPI/auths
+            - name: data
+              mountPath: /data
           readinessProbe:
             httpGet:
               path: /healthz
@@ -57,8 +73,9 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
       volumes:
-        - name: config
+        - name: data
+          persistentVolumeClaim:
+            claimName: cliproxyapi-data
+        - name: config-seed
           secret:
             secretName: cliproxyapi-config
-        - name: auths
-          emptyDir: {}

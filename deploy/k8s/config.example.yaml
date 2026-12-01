@@ -15,7 +15,7 @@ access:
     - "REPLACE_WITH_A_LONG_RANDOM_CLIENT_KEY"
 
 oauth:
-  auth-dir: "/CLIProxyAPI/auths"
+  auth-dir: "/data/auths"
 
 plugins:
   enabled: true
